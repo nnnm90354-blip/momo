@@ -1,0 +1,438 @@
+/* Admin Dashboard Styles */
+.admin-dashboard {
+    padding: 8rem 0 4rem;
+}
+
+.admin-section {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Dashboard Stats */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background-color: var(--body-bg);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-card h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: var(--text-color-light);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+.stat-change {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-change.positive {
+    color: #27ae60;
+}
+
+.stat-change.negative {
+    color: #e74c3c;
+}
+
+.stat-chart {
+    height: 60px;
+    margin-top: 1rem;
+}
+
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Notifications */
+.notifications-container {
+    background-color: var(--body-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.notification-filters {
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.notification-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.notification-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.notification-icon.system { background-color: #3498db; color: white; }
+.notification-icon.users { background-color: #2ecc71; color: white; }
+.notification-icon.security { background-color: #e74c3c; color: white; }
+
+.notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.notification-title {
+    font-weight: 600;
+}
+
+.notification-message {
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+
+.notification-time {
+    font-size: 0.8rem;
+    color: var(--text-color-light);
+}
+
+/* Admin Controls */
+.admin-controls {
+    margin-bottom: 2rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+}
+
+.search-btn {
+    padding: 0.8rem 1.5rem;
+    background-color: var(--secondary-color);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.active {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+/* User Details Modal */
+.wide-modal {
+    max-width: 800px;
+}
+
+.user-details-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+}
+
+.user-profile {
+    border-right: 1px solid var(--border-color);
+    padding-right: 2rem;
+}
+
+.profile-info {
+    margin: 1.5rem 0;
+}
+
+.profile-info p {
+    margin-bottom: 0.8rem;
+}
+
+.admin-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.action-btn {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.suspend-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.activate-btn {
+    background-color: #27ae60;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #c0392b;
+    color: white;
+}
+
+/* Activity Tabs */
+.activity-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 0.8rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    border-bottom-color: var(--secondary-color);
+    color: var(--secondary-color);
+}
+
+/* Message System */
+.messaging-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.broadcast-message,
+.message-templates {
+    background-color: var(--body-bg);
+    padding: 1.5rem;
+    border-radius: 5px;
+}
+
+.template-item {
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.use-template-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .user-details-container {
+        grid-template-columns: 1fr;
+    }
+
+    .user-profile {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 1rem;
+    }
+
+    .messaging-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Deposits List */
+.deposits-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.deposit-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--body-bg);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.deposit-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.deposit-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Users List */
+.users-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.user-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--body-bg);
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.user-balance {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* Rewards Form */
+.rewards-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.rewards-form select,
+.rewards-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--body-bg);
+    color: var(--text-color);
+}
+
+.rewards-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Receipt Preview */
+.receipt-preview {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+}
+
+.approval-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.status-pending {
+    background-color: #f1c40f;
+    color: #000;
+}
+
+.status-approved {
+    background-color: #27ae60;
+    color: #fff;
+}
+
+.status-rejected {
+    background-color: #e74c3c;
+    color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .deposit-item {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .approval-buttons {
+        flex-direction: column;
+    }
+}

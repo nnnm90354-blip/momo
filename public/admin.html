@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير - الرائد في التداول</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>الرائد في التداول - لوحة المدير</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active">لوحة المعلومات</a></li>
+                    <li><a href="#pending-deposits">الإيداعات المعلقة</a></li>
+                    <li><a href="#users">المستخدمين</a></li>
+                    <li><a href="#notifications">الإشعارات</a></li>
+                    <li><a href="#rewards">المكافآت</a></li>
+                    <li><button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع المظلم">🌙</button></li>
+                    <li><a href="index.html" class="logout-btn">تسجيل خروج</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <main class="admin-dashboard">
+        <div class="container">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section">
+                <h2>لوحة المعلومات</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>إجمالي المستخدمين</h3>
+                        <div class="stat-value" id="total-users">0</div>
+                        <div class="stat-change positive">+5% من الشهر الماضي</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>إجمالي الإيداعات</h3>
+                        <div class="stat-value" id="total-deposits">0</div>
+                        <div class="stat-chart" id="deposits-chart"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>المستخدمين النشطين</h3>
+                        <div class="stat-value" id="active-users">0</div>
+                        <div class="stat-chart" id="users-chart"></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>معدل النجاح</h3>
+                        <div class="stat-value" id="success-rate">0%</div>
+                        <div class="stat-trend">↑ تحسن عن الشهر الماضي</div>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="showBroadcastForm()">إرسال إشعار عام</button>
+                    <button class="action-btn" onclick="exportStats()">تصدير التقارير</button>
+                    <button class="action-btn" onclick="showSystemStatus()">حالة النظام</button>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" class="admin-section">
+                <h2>الإشعارات والتنبيهات</h2>
+                <div class="notifications-container">
+                    <div class="notification-filters">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="system">النظام</button>
+                        <button class="filter-btn" data-filter="users">المستخدمين</button>
+                        <button class="filter-btn" data-filter="security">الأمان</button>
+                    </div>
+                    <div class="notifications-list" id="notifications-list">
+                        <!-- Notifications will be loaded here dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pending Deposits Section -->
+            <section id="pending-deposits" class="admin-section">
+                <h2>الإيداعات المعلقة</h2>
+                <div class="deposits-list">
+                    <!-- Deposits will be loaded here dynamically -->
+                </div>
+            </section>
+
+            <!-- Users Management Section -->
+            <section id="users" class="admin-section">
+                <h2>إدارة المستخدمين</h2>
+                <div class="admin-controls">
+                    <div class="search-box">
+                        <input type="text" id="user-search" placeholder="بحث عن مستخدم...">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="active">نشط</button>
+                        <button class="filter-btn" data-filter="suspended">موقوف</button>
+                        <button class="filter-btn" data-filter="pending">قيد المراجعة</button>
+                    </div>
+                </div>
+                <div class="users-list">
+                    <!-- Users will be loaded here dynamically -->
+                </div>
+            </section>
+
+            <!-- User Details Modal -->
+            <div class="modal" id="user-details-modal">
+                <div class="modal-content wide-modal">
+                    <span class="close-modal">&times;</span>
+                    <div class="user-details-container">
+                        <div class="user-profile">
+                            <h3>تفاصيل المستخدم</h3>
+                            <div class="profile-info">
+                                <p>الاسم: <span id="user-name"></span></p>
+                                <p>البريد: <span id="user-email"></span></p>
+                                <p>الحالة: <span id="user-status" class="status-badge"></span></p>
+                                <p>تاريخ التسجيل: <span id="user-join-date"></span></p>
+                                <p>الرصيد الحالي: <span id="user-balance"></span></p>
+                            </div>
+                            <div class="admin-actions">
+                                <button class="action-btn suspend-btn">إيقاف الحساب</button>
+                                <button class="action-btn activate-btn">تفعيل الحساب</button>
+                                <button class="action-btn delete-btn">حذف الحساب</button>
+                            </div>
+                        </div>
+                        <div class="user-activity">
+                            <h3>سجل النشاط</h3>
+                            <div class="activity-tabs">
+                                <button class="tab-btn active" data-tab="trades">التداولات</button>
+                                <button class="tab-btn" data-tab="deposits">الإيداعات</button>
+                                <button class="tab-btn" data-tab="withdrawals">السحوبات</button>
+                            </div>
+                            <div class="activity-content">
+                                <!-- Activity content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message System Section -->
+            <section id="messages" class="admin-section">
+                <h2>نظام المراسلات</h2>
+                <div class="messaging-container">
+                    <div class="broadcast-message">
+                        <h3>إرسال رسالة جماعية</h3>
+                        <form id="broadcast-form">
+                            <div class="form-group">
+                                <label>نوع الرسالة</label>
+                                <select id="message-type">
+                                    <option value="announcement">إعلان عام</option>
+                                    <option value="warning">تحذير</option>
+                                    <option value="promotion">عرض ترويجي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>الجمهور المستهدف</label>
+                                <select id="message-audience">
+                                    <option value="all">جميع المستخدمين</option>
+                                    <option value="active">المستخدمين النشطين</option>
+                                    <option value="new">المستخدمين الجدد</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>الرسالة</label>
+                                <textarea id="message-content" rows="4"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                    <div class="message-templates">
+                        <h3>قوالب الرسائل</h3>
+                        <div class="templates-list">
+                            <div class="template-item">
+                                <h4>ترحيب</h4>
+                                <p>مرحباً بك في منصتنا! نتمنى لك تجربة تداول ناجحة...</p>
+                                <button class="use-template-btn">استخدام</button>
+                            </div>
+                            <div class="template-item">
+                                <h4>تهنئة بالربح</h4>
+                                <p>تهانينا! لقد حققت ربحاً في صفقتك الأخيرة...</p>
+                                <button class="use-template-btn">استخدام</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rewards Section -->
+            <section id="rewards" class="admin-section">
+                <h2>المكافآت والتهاني</h2>
+                <div class="rewards-form">
+                    <h3>إرسال مكافأة أو تهنئة</h3>
+                    <form id="reward-form">
+                        <div class="form-group">
+                            <label for="reward-type">نوع الرسالة</label>
+                            <select id="reward-type" required>
+                                <option value="reward">مكافأة</option>
+                                <option value="congratulation">تهنئة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-select">المستخدم</label>
+                            <select id="user-select" required>
+                                <option value="all">جميع المستخدمين</option>
+                                <!-- Users will be loaded here dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group" id="reward-amount-group">
+                            <label for="reward-amount">قيمة المكافأة</label>
+                            <input type="number" id="reward-amount" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="reward-message">الرسالة</label>
+                            <textarea id="reward-message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">إرسال</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Deposit Review Modal -->
+    <div class="modal" id="deposit-review-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>مراجعة الإيداع</h2>
+            <div class="deposit-details">
+                <img id="receipt-image" src="" alt="صورة الإيصال" class="receipt-preview">
+                <div class="deposit-info">
+                    <p>المستخدم: <span id="deposit-user"></span></p>
+                    <p>المبلغ: <span id="deposit-amount"></span> جنيه</p>
+                    <p>التاريخ: <span id="deposit-date"></span></p>
+                </div>
+                <div class="approval-buttons">
+                    <button class="submit-btn" id="approve-deposit">موافقة</button>
+                    <button class="cancel-btn" id="reject-deposit">رفض</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/script.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

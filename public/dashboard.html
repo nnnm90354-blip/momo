@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التداول - الرائد في التداول</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Trading View Widget -->
+    <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/trading.css">
+    <link rel="stylesheet" href="css/dashboard-new.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>الرائد في التداول</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html" class="active">حسابي</a></li>
+                    <li><a href="#" id="deposit-btn">إيداع</a></li>
+                    <li><a href="#" id="withdraw-btn">سحب</a></li>
+                    <li><button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع المظلم">🌙</button></li>
+                    <li><a href="index.html" class="logout-btn">تسجيل خروج</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Client Info Section -->
+            <div class="client-info-card">
+                <h2>معلومات الحساب</h2>
+                <div class="client-info-grid">
+                    <div class="info-item">
+                        <label>الاسم:</label>
+                        <span id="client-name"></span>
+                    </div>
+                    <div class="info-item">
+                        <label>رقم الهاتف:</label>
+                        <span id="client-phone"></span>
+                    </div>
+                    <div class="info-item">
+                        <label>البريد الإلكتروني:</label>
+                        <span id="client-email"></span>
+                    </div>
+                    <div class="info-item">
+                        <label>الرصيد المتاح:</label>
+                        <span id="client-balance" class="balance-text">0 جنيه</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Market Stats -->
+            <div class="market-stats">
+                <div class="stat-card">
+                    <h3>الذهب</h3>
+                    <div class="stat-value">1,892.50 دولار</div>
+                    <div class="stat-change positive">+1.2% ⬆️</div>
+                </div>
+                <div class="stat-card">
+                    <h3>الفضة</h3>
+                    <div class="stat-value">23.45 دولار</div>
+                    <div class="stat-change positive">+0.8% ⬆️</div>
+                </div>
+                <div class="stat-card">
+                    <h3>البيتكوين</h3>
+                    <div class="stat-value">48,235 دولار</div>
+                    <div class="stat-change negative">-2.5% ⬇️</div>
+                </div>
+                <div class="stat-card">
+                    <h3>النفط</h3>
+                    <div class="stat-value">85.30 دولار</div>
+                    <div class="stat-change positive">+3.1% ⬆️</div>
+                </div>
+            </div>
+
+            <!-- Balance Section -->
+            <div class="balance-card">
+                <h2>الرصيد الحالي</h2>
+                <div class="balance-amount">0 جنيه</div>
+                <button class="submit-btn" onclick="showDepositModal()">إيداع رصيد</button>
+            </div>
+            
+            <!-- Live Chart Section -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h2>الرسم البياني المباشر</h2>
+                    <div class="chart-filters">
+                        <button class="chart-filter active" data-period="1D">يوم</button>
+                        <button class="chart-filter" data-period="1W">أسبوع</button>
+                        <button class="chart-filter" data-period="1M">شهر</button>
+                        <button class="chart-filter" data-period="1Y">سنة</button>
+                    </div>
+                </div>
+                <div id="tradingview_chart" class="chart-container"></div>
+            </div>
+
+            <!-- Trading Options -->
+            <div class="trading-section">
+                <h2>خيارات التداول</h2>
+                <div class="trading-grid">
+                    <!-- Gold Trading -->
+                    <div class="trading-card" data-type="gold">
+                        <div class="asset-icon gold-icon">
+                            <img src="https://img.icons8.com/fluency/96/gold-bars.png" alt="تداول الذهب">
+                        </div>
+                        <h3>تداول الذهب</h3>
+                        <p class="asset-description">تداول الذهب بأفضل الأسعار العالمية</p>
+                        <div class="trading-amounts">
+                            <button class="amount-btn" data-amount="500">500 جنيه</button>
+                            <button class="amount-btn" data-amount="1000">1000 جنيه</button>
+                            <button class="amount-btn" data-amount="5000">5000 جنيه</button>
+                            <button class="amount-btn trending" data-amount="10000">10000 جنيه</button>
+                        </div>
+                    </div>
+
+                    <!-- Silver Trading -->
+                    <div class="trading-card" data-type="silver">
+                        <div class="asset-icon silver-icon">
+                            <img src="https://img.icons8.com/fluency/96/silver-bars.png" alt="تداول الفضة">
+                        </div>
+                        <h3>تداول الفضة</h3>
+                        <p class="asset-description">استثمر في الفضة بأمان وموثوقية</p>
+                        <div class="trading-amounts">
+                            <button class="amount-btn" data-amount="500">500 جنيه</button>
+                            <button class="amount-btn" data-amount="1000">1000 جنيه</button>
+                            <button class="amount-btn" data-amount="5000">5000 جنيه</button>
+                            <button class="amount-btn" data-amount="10000">10000 جنيه</button>
+                        </div>
+                    </div>
+
+                    <!-- Crypto Trading -->
+                    <div class="trading-card" data-type="crypto">
+                        <div class="asset-icon crypto-icon">
+                            <img src="https://img.icons8.com/fluency/96/bitcoin.png" alt="تداول العملات الرقمية">
+                        </div>
+                        <h3>العملات الرقمية</h3>
+                        <p class="asset-description">تداول البيتكوين والعملات الرقمية</p>
+                        <div class="trading-amounts">
+                            <button class="amount-btn" data-amount="500">500 جنيه</button>
+                            <button class="amount-btn" data-amount="1000">1000 جنيه</button>
+                            <button class="amount-btn trending" data-amount="5000">5000 جنيه</button>
+                            <button class="amount-btn" data-amount="10000">10000 جنيه</button>
+                        </div>
+                    </div>
+
+                    <!-- Oil Trading -->
+                    <div class="trading-card" data-type="oil">
+                        <div class="asset-icon oil-icon">
+                            <img src="https://img.icons8.com/fluency/96/oil-barrel.png" alt="تداول النفط">
+                        </div>
+                        <h3>تداول النفط</h3>
+                        <p class="asset-description">استثمر في سوق النفط العالمي</p>
+                        <div class="trading-amounts">
+                            <button class="amount-btn" data-amount="500">500 جنيه</button>
+                            <button class="amount-btn" data-amount="1000">1000 جنيه</button>
+                            <button class="amount-btn" data-amount="5000">5000 جنيه</button>
+                            <button class="amount-btn" data-amount="10000">10000 جنيه</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="deposit-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="deposit-header">
+                <h2>إيداع رصيد</h2>
+                <div class="selected-amount"></div>
+            </div>
+            <div class="deposit-info">
+                <div class="bank-accounts">
+                    <h3>حسابات التحويل المتاحة</h3>
+                    <div class="account-item">
+                        <div class="bank-logo">
+                            <img src="https://img.icons8.com/color/48/bank-building.png" alt="بنك مصر">
+                        </div>
+                        <div class="account-details">
+                            <h4>بنك مصر</h4>
+                            <p>رقم الحساب: <strong>123456789</strong></p>
+                            <button class="copy-btn" onclick="copyToClipboard('123456789')">نسخ رقم الحساب</button>
+                        </div>
+                    </div>
+                    
+                    <div class="account-item">
+                        <div class="bank-logo">
+                            <img src="https://img.icons8.com/color/48/bank-building.png" alt="البنك الأهلي">
+                        </div>
+                        <div class="account-details">
+                            <h4>البنك الأهلي المصري</h4>
+                            <p>رقم الحساب: <strong>987654321</strong></p>
+                            <button class="copy-btn" onclick="copyToClipboard('987654321')">نسخ رقم الحساب</button>
+                        </div>
+                    </div>
+
+                    <div class="account-item">
+                        <div class="bank-logo">
+                            <img src="https://img.icons8.com/color/48/vodafone.png" alt="فودافون كاش">
+                        </div>
+                        <div class="account-details">
+                            <h4>فودافون كاش</h4>
+                            <p>رقم المحفظة: <strong>01281512613</strong></p>
+                            <button class="copy-btn" onclick="copyToClipboard('01281512613')">نسخ رقم المحفظة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-section">
+                    <h3>إثبات التحويل</h3>
+                    <div class="upload-area" id="upload-area">
+                        <img src="images/upload-icon.svg" alt="رفع" class="upload-icon">
+                        <p>اضغط هنا لرفع صورة إيصال التحويل</p>
+                        <p class="upload-hint">أو اسحب الصورة وأفلتها هنا</p>
+                        <input type="file" id="receipt-upload" accept="image/*" hidden>
+                    </div>
+                    <div id="preview-area" class="preview-area"></div>
+                </div>
+
+                <div class="deposit-steps">
+                    <h3>خطوات الإيداع</h3>
+                    <ol>
+                        <li>قم بتحويل المبلغ إلى أحد الحسابات المذكورة أعلاه</li>
+                        <li>احتفظ بصورة إيصال التحويل</li>
+                        <li>ارفع صورة الإيصال في المكان المخصص</li>
+                        <li>انتظر تأكيد الإيداع (عادةً خلال 5-10 دقائق)</li>
+                    </ol>
+                </div>
+
+                <button class="submit-btn" id="submit-deposit" disabled>تأكيد الإيداع</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>تأكيد التداول</h2>
+            <div class="confirmation-details">
+                <p>نوع التداول: <span id="trade-type"></span></p>
+                <p>المبلغ: <span id="trade-amount"></span> جنيه</p>
+                <div class="confirmation-buttons">
+                    <button class="submit-btn" id="confirm-trade">تأكيد</button>
+                    <button class="cancel-btn" id="cancel-trade">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div class="modal" id="withdraw-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>سحب رصيد</h2>
+            <form id="withdraw-form" class="withdraw-form">
+                <div class="form-group">
+                    <label for="withdraw-name">الاسم كامل</label>
+                    <input type="text" id="withdraw-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdraw-phone">رقم الهاتف للاستلام</label>
+                    <input type="tel" id="withdraw-phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="withdraw-amount">المبلغ</label>
+                    <input type="number" id="withdraw-amount" min="1" required>
+                </div>
+                <button type="submit" class="submit-btn">تأكيد السحب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/script.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

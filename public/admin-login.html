@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل دخول المدير - الرائد في التداول</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .admin-login-form {
+            max-width: 400px;
+            margin: 8rem auto 4rem;
+        }
+        .admin-login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .admin-login-header img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+        }
+        .security-note {
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            text-align: center;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>الرائد في التداول</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع المظلم">🌙</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Admin Login Form -->
+    <main>
+        <div class="container">
+            <div class="form-container admin-login-form">
+                <div class="admin-login-header">
+                    <img src="images/admin-icon.svg" alt="لوحة المدير">
+                    <h1>الرائد في التداول - لوحة المدير</h1>
+                </div>
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="username">اسم المستخدم</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">تسجيل الدخول</button>
+                </form>
+                <p class="security-note">
+                    ملاحظة: هذه الصفحة مخصصة للمدير فقط
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/script.js"></script>
+    <script src="js/admin-login.js"></script>
+</body>
+</html>

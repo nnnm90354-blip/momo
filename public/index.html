@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرائد في التداول</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home-new.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>الرائد في التداول</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#about">حول</a></li>
+                    <li><a href="login.html" class="login-btn">تسجيل الدخول</a></li>
+                    <li><a href="register.html" class="register-btn">إنشاء حساب</a></li>
+                    <li><button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع المظلم">🌙</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Live News Ticker -->
+    <div class="news-ticker">
+        <div class="ticker-label">
+            <span class="live-badge">🔴 مباشر</span>
+            آخر الأخبار
+        </div>
+        <div class="ticker-container">
+            <div class="ticker-content" id="liveNewsTicker">
+                <!-- الأخبار ستتم إضافتها ديناميكياً -->
+            </div>
+        </div>
+        <div class="ticker-controls">
+            <button class="ticker-control" id="pauseTicker" aria-label="إيقاف مؤقت">⏸️</button>
+            <button class="ticker-control" id="playTicker" aria-label="تشغيل" style="display: none;">▶️</button>
+        </div>
+    </div>
+
+    <!-- Motivation Banner -->
+    <div class="motivation-banner" id="motivationBanner">
+        <div class="container">
+            <div class="motivation-content">
+                <div class="motivation-icon">�</div>
+                <div class="motivation-text">
+                    <strong>نصيحة اليوم:</strong>
+                    <span id="motivationText">التداول الناجح يبدأ بخطة استثمارية محكمة</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>ابدأ رحلة النجاح المالي</h2>
+                <p>منصة التداول الأكثر ثقة في المنطقة</p>
+                <div class="hero-features">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>تداول آمن 100%</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">💯</span>
+                        <span>دعم فني 24/7</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>تنفيذ فوري</span>
+                    </div>
+                </div>
+                <a href="trading-intro.html" class="cta-button pulse">ابدأ التداول الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section class="latest-news">
+        <div class="container">
+            <h2>آخر الأخبار والتحليلات</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1610375461246-83df859d849d" alt="أخبار الذهب" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h3>ارتفاع أسعار الذهب عالمياً</h3>
+                        <p>شهدت أسعار الذهب ارتفاعاً ملحوظاً في الأسواق العالمية...</p>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1519162584292-56dfc9eb5db4" alt="أخبار العملات الرقمية" loading="lazy">
+                    </div>
+                    <div class="news-content">
+                        <h3>مستقبل العملات الرقمية</h3>
+                        <p>توقعات إيجابية لمستقبل العملات الرقمية في السوق العالمي...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value" id="totalUsers">10,000+</div>
+                    <div class="stat-label">متداول نشط</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-value" id="totalTrades">1M+</div>
+                    <div class="stat-label">صفقة ناجحة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value">95%</div>
+                    <div class="stat-label">نسبة رضا العملاء</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌟</div>
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">دعم متواصل</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>لماذا تختار منصتنا؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img loading="lazy" src="https://img.icons8.com/fluency/96/easy.png" alt="سهولة الاستخدام">
+                    </div>
+                    <h3>سهولة الاستخدام</h3>
+                    <p>واجهة بسيطة وسهلة الاستخدام مصممة خصيصاً لتناسب جميع المستويات</p>
+                    <ul class="feature-list">
+                        <li>تصميم سلس وبديهي</li>
+                        <li>دليل استخدام شامل</li>
+                        <li>أدوات تداول متقدمة</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img loading="lazy" src="https://img.icons8.com/fluency/96/security-checked.png" alt="أمان عالي">
+                    </div>
+                    <h3>أمان عالي</h3>
+                    <p>نظام حماية متكامل لضمان أمان حسابك وتداولاتك</p>
+                    <ul class="feature-list">
+                        <li>تشفير SSL متقدم</li>
+                        <li>مصادقة ثنائية</li>
+                        <li>مراقبة 24/7</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <img loading="lazy" src="https://img.icons8.com/fluency/96/technical-support.png" alt="دعم متواصل">
+                    </div>
+                    <h3>دعم متواصل</h3>
+                    <p>فريق دعم متخصص جاهز لمساعدتك في أي وقت</p>
+                    <ul class="feature-list">
+                        <li>دعم فني 24/7</li>
+                        <li>خبراء متخصصون</li>
+                        <li>حلول سريعة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trading Assets Section -->
+    <section class="trading-assets">
+        <div class="container">
+            <h2>أصول التداول</h2>
+            <div class="assets-grid">
+                <a href="gold.html" class="asset-card">
+                    <div class="asset-icon">
+                        <img src="images/gold.svg" alt="الذهب">
+                    </div>
+                    <h3>تداول الذهب</h3>
+                    <div class="asset-price">
+                        <span class="price-label">السعر الحالي:</span>
+                        <span class="price gold-price" data-price="1923.50">1,923.50</span>
+                    </div>
+                </a>
+                <a href="silver.html" class="asset-card">
+                    <div class="asset-icon">
+                        <img src="images/silver.svg" alt="الفضة">
+                    </div>
+                    <h3>تداول الفضة</h3>
+                    <div class="asset-price">
+                        <span class="price-label">السعر الحالي:</span>
+                        <span class="price silver-price" data-price="24.30">24.30</span>
+                    </div>
+                </a>
+                <a href="crypto.html" class="asset-card">
+                    <div class="asset-icon">
+                        <img src="images/crypto.svg" alt="العملات الرقمية">
+                    </div>
+                    <h3>العملات الرقمية</h3>
+                    <div class="asset-price">
+                        <span class="price-label">السعر الحالي:</span>
+                        <span class="price crypto-price" data-price="45000.00">45,000.00</span>
+                    </div>
+                </a>
+                <a href="oil.html" class="asset-card">
+                    <div class="asset-icon">
+                        <img src="images/oil.svg" alt="النفط">
+                    </div>
+                    <h3>تداول النفط</h3>
+                    <div class="asset-price">
+                        <span class="price-label">السعر الحالي:</span>
+                        <span class="price oil-price" data-price="75.30">75.30</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>آراء المتداولين</h2>
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"أفضل منصة تداول استخدمتها حتى الآن. سهلة الاستخدام وفريق الدعم ممتاز!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>أحمد محمد</h4>
+                            <span>متداول نشط</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"الأرباح التي حققتها من خلال المنصة فاقت توقعاتي. شكراً لفريق الدعم الرائع!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>سارة أحمد</h4>
+                            <span>مستثمرة</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"أدوات التحليل والرسوم البيانية ممتازة. ساعدتني كثيراً في اتخاذ قرارات تداول أفضل."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h4>محمود علي</h4>
+                            <span>محلل فني</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonials-controls">
+                <button id="prevTestimonial" aria-label="السابق">⬅️</button>
+                <div class="testimonials-dots"></div>
+                <button id="nextTestimonial" aria-label="التالي">➡️</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>ابدأ رحلة النجاح اليوم</h2>
+                <p>انضم إلى آلاف المتداولين الناجحين واستفد من أفضل فرص التداول</p>
+                <div class="cta-buttons">
+                    <a href="trading-intro.html" class="primary-btn">ابدأ التداول الآن</a>
+                    <a href="#features" class="secondary-btn">اكتشف المزيد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                        <li><a href="register.html">فتح حساب</a></li>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>أصول التداول</h3>
+                    <ul>
+                        <li><a href="gold.html">الذهب</a></li>
+                        <li><a href="silver.html">الفضة</a></li>
+                        <li><a href="crypto.html">العملات الرقمية</a></li>
+                        <li><a href="oil.html">النفط</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <ul>
+                        <li><a href="#" class="social-link">فيسبوك</a></li>
+                        <li><a href="#" class="social-link">تويتر</a></li>
+                        <li><a href="#" class="social-link">انستغرام</a></li>
+                        <li><a href="#" class="social-link">تليجرام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>النشرة البريدية</h3>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="البريد الإلكتروني" required>
+                        <button type="submit">اشتراك</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2025 | الرائد في التداول</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/script.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

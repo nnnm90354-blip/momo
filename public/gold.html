@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تداول الذهب - الرائد في التداول</title>
+    <!-- Cairo Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/trading.css">
+</head>
+<body data-asset-type="gold">
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>الرائد في التداول</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="dashboard.html">التداول</a></li>
+                    <li><a href="#" id="deposit-btn">إيداع</a></li>
+                    <li><a href="#" id="withdraw-btn">سحب</a></li>
+                    <li><button id="theme-toggle" class="theme-toggle-btn" aria-label="تبديل الوضع المظلم">🌙</button></li>
+                    <li>
+                        <div class="user-info">
+                            <span class="user-name" id="userNameDisplay"></span>
+                            <span class="user-balance" id="balanceDisplay">0 جنيه</span>
+                        </div>
+                    </li>
+                    <li><a href="index.html" class="logout-btn">تسجيل خروج</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="asset-intro">
+                <div class="asset-header">
+                    <img src="https://img.icons8.com/fluency/96/gold-bars.png" alt="الذهب" class="asset-icon">
+                    <h2>تداول الذهب</h2>
+                </div>
+                <div class="current-price">
+                    <span class="label">السعر الحالي:</span>
+                    <span class="price">1,892.50 دولار للأونصة</span>
+                    <span class="change positive">+1.2% ⬆️</span>
+                </div>
+            </div>
+
+            <div class="asset-info">
+                <div class="info-section">
+                    <h3>ما هو تداول الذهب؟</h3>
+                    <p>تداول الذهب هو عملية شراء وبيع الذهب في السوق العالمية. يعتبر الذهب من أكثر المعادن النفيسة قيمة وأحد أهم الملاذات الآمنة للمستثمرين في أوقات عدم الاستقرار الاقتصادي.</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>مميزات تداول الذهب</h3>
+                    <ul>
+                        <li>ملاذ آمن في أوقات التضخم والأزمات الاقتصادية</li>
+                        <li>سيولة عالية وسهولة في التداول</li>
+                        <li>تاريخ طويل من الحفاظ على القيمة</li>
+                        <li>طلب مستمر في السوق العالمي</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>نسب الربح المتوقعة</h3>
+                    <div class="profit-chart">
+                        <div class="chart-item">
+                            <span class="period">يومي</span>
+                            <span class="percentage">0.5% - 1%</span>
+                        </div>
+                        <div class="chart-item">
+                            <span class="period">أسبوعي</span>
+                            <span class="percentage">2% - 4%</span>
+                        </div>
+                        <div class="chart-item">
+                            <span class="period">شهري</span>
+                            <span class="percentage">5% - 10%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trading-options">
+                    <h3>خيارات التداول</h3>
+                    <div class="amount-buttons">
+                        <button class="amount-btn" data-amount="500">500 جنيه</button>
+                        <button class="amount-btn" data-amount="1000">1000 جنيه</button>
+                        <button class="amount-btn recommended" data-amount="5000">5000 جنيه</button>
+                        <button class="amount-btn" data-amount="10000">10000 جنيه</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Deposit Modal -->
+    <div class="modal" id="deposit-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="deposit-header">
+                <h2>طرق الإيداع</h2>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <div class="bank-icon">
+                        <img src="https://img.icons8.com/color/96/bank-building.png" alt="بنك مصر">
+                    </div>
+                    <div class="bank-info">
+                        <h3>بنك مصر</h3>
+                        <p>رقم الحساب: <strong>123456789</strong></p>
+                        <button class="copy-btn" onclick="copyToClipboard('123456789')">نسخ رقم الحساب</button>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <div class="bank-icon">
+                        <img src="https://img.icons8.com/color/96/bank-building.png" alt="البنك الأهلي">
+                    </div>
+                    <div class="bank-info">
+                        <h3>البنك الأهلي المصري</h3>
+                        <p>رقم الحساب: <strong>987654321</strong></p>
+                        <button class="copy-btn" onclick="copyToClipboard('987654321')">نسخ رقم الحساب</button>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <div class="bank-icon">
+                        <img src="https://img.icons8.com/color/96/vodafone.png" alt="فودافون كاش">
+                    </div>
+                    <div class="bank-info">
+                        <h3>فودافون كاش</h3>
+                        <p>رقم المحفظة: <strong>01281512613</strong></p>
+                        <button class="copy-btn" onclick="copyToClipboard('01281512613')">نسخ رقم المحفظة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/script.js"></script>
+    <script src="js/trading-details.js"></script>
+</body>
+</html>

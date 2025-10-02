@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <path d="M32 4L8 28l24 24 24-24L32 4zm0 4.8l17.6 17.6L32 44l-17.6-17.6L32 8.8z" fill="#FFD700"/>
+  <path d="M32 44v12l24-24-6-6L32 44z" fill="#DAA520"/>
+  <path d="M32 44v12L8 32l6-6 18 18z" fill="#DAA520"/>
+  <circle cx="32" cy="28" r="6" fill="#FFD700"/>
+</svg>
